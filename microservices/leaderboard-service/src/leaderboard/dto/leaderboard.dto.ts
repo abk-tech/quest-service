@@ -1,0 +1,27 @@
+import { IsEnum, IsInt, IsUUID, Min, IsOptional } from 'class-validator';
+import { LeaderboardCategory, TimePeriod } from '../entities';
+
+export class UpdateScoreDto {
+  @IsUUID()
+  playerId: string;
+
+  @IsEnum(LeaderboardCategory)
+  category: LeaderboardCategory;
+
+  @IsInt()
+  @Min(0)
+  score: number;
+}
+
+export class GetPlayerRankDto {
+  @IsUUID()
+  playerId: string;
+
+  @IsEnum(LeaderboardCategory)
+  @IsOptional()
+  category?: LeaderboardCategory;
+
+  @IsEnum(TimePeriod)
+  @IsOptional()
+  timePeriod?: TimePeriod;
+}
